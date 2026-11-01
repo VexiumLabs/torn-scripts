@@ -4,7 +4,7 @@
 // @author       DarrylPhilbin
 // @license      GPL-3.0-only
 // @copyright    2026 DarrylPhilbin
-// @version      1.5.2
+// @version      1.5.3
 // @description  Estimate recurring daily income, compare stock benefit purchases, and budget training costs.
 // @match        https://www.torn.com/*
 // @match        https://torn.com/*
@@ -42,7 +42,7 @@
     oilBonus: false, hrgValue: '', saleFee: 0, custom: [] };
   // Item identities are resolved against Torn's live catalogue, never array positions.
   const STOCK_ITEMS = { ASS: 'Six Pack of Alcohol', EWM: 'Box of Grenades',
-    FHG: 'Feathery Hotel Coupon', LAG: 'Lawyer Business Card', LSC: 'Lottery Voucher',
+    FHG: 'Feathery Hotel Coupon', LAG: "Lawyer's Business Card", LSC: 'Lottery Voucher',
     MUN: 'Six Pack of Energy Drink', PRN: 'Erotic DVD', SYM: 'Drug Pack',
     TCC: 'Clothing Cache', THS: 'Box of Medical Supplies' };
   const NONCASH = new Set(['BAG', 'EVL', 'CBD', 'MCS']);
@@ -58,7 +58,8 @@
     return recent.length < 5 ? 0 : Math.max(1, recent[recent.length - 5] + 60001 - now);
   }
   function itemPrice(items, idOrName) {
-    const item = items?.find(i => typeof idOrName === 'number' ? i.id === idOrName : norm(i.name) === norm(idOrName));
+    const itemName = name => norm(name).replace(/^lawyerbusinesscard$/, 'lawyersbusinesscard');
+    const item = items?.find(i => typeof idOrName === 'number' ? i.id === idOrName : itemName(i.name) === itemName(idOrName));
     return item && item.is_tradable !== false && number(item.value?.market_price) > 0 ? item.value.market_price : null;
   }
   function salaryFrom(logs, job, now) {
@@ -384,7 +385,7 @@
   const backToIncome = el('button', 'Back to Income', header); backToIncome.hidden = true;
   const close = el('button', 'x', header, { 'aria-label':'Close income panel' });
   const view = el('div', undefined, panel);
-  el('small','Version 1.5.2 - drag Income to move it',view);
+  el('small','Version 1.5.3 - drag Income to move it',view);
   const total = el('div', '-', view, { id:'total' });
   const subtitle = el('div', 'Estimated daily equivalent', view, { class:'muted' });
   const status = el('div', '', view, { id:'status', role:'status' });
