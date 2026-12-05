@@ -2,6 +2,10 @@
 
 Detailed usage and historical development notes. See [README](README.md) for the current overview.
 
+Current version: **1.5.3**. This release fixes LAG's Lawyer's Business Card price lookup in passive income and Next Stock recommendations, supporting both possessive and older item-name spellings. Replace the installed script, reload Torn, and press **Refresh**. The Income panel should display **Version 1.5.3**.
+
+## Previous releases
+
 Version **1.5.2** adds non-passive touch dragging for PDA WebViews and handles unavailable pointer capture. Script-generated punctuation is now plain ASCII. The Income view displays **Version 1.5.2** so an old installed copy is easy to identify. Replace the existing script, disable any duplicate copies, and fully reload Torn. Actual-device verification remains pending.
 
 Version **1.5.1** shows each training item's market price beside its quantity question, including FHCs and energy drinks, plus the calculated 30-point refill cost. **Refresh prices** reloads the account and market data while preserving entered quantities. Missing prices are explicitly labelled. A form regression check covers entering FHC and energy-drink quantities and verifying their combined daily cost.
