@@ -1,31 +1,17 @@
 # Torn RR Odds
 
-Show the risk of the next shot in Torn's Russian Roulette, with double/triple-shot odds when those controls are available.
+Display the odds Torn shows during an in-game Russian Roulette round, including multiple-shot odds when those controls are available.
 
-**Author:** DarrylPhilbin · **Version:** 1.0.0 · **License:** GPL-3.0-only
+**Author:** DarrylPhilbin · **Version:** 1.0.0  
+**Runs on:** Tampermonkey or TornPDA  
+**Torn API key:** None
 
-## Features
+## Install and use
 
-- Reads the odds Torn displays on your turn, without API calls.
-- Shows remaining chambers and hit/safe percentages.
-- Includes double and triple shots only when the corresponding controls are available.
-- Clears the odds when the turn is uncertain or the round ends.
-- One script for desktop Tampermonkey and Torn PDA; no key or saved settings required.
+Follow the [installation guide](GUIDE.md) for Tampermonkey or TornPDA. Open [Torn’s Russian Roulette page](https://www.torn.com/page.php?sid=russianRoulette) and look below the game area during a round. Percentages appear when Torn shows odds on your turn.
 
-## Installation
+## License
 
-Install [the userscript](torn-rr-odds.user.js) in Tampermonkey or Torn PDA. In PDA use **END** injection. Enable it and reload the RR page. The display appears below the game area during a round.
-
-For Torn PDA, add the [raw GitHub script URL](https://raw.githubusercontent.com/VexiumLabs/torn-scripts/main/rr-odds/torn-rr-odds.user.js) under **Settings → Userscripts**. No API key or extra compatibility script is needed.
-
-The script only displays information. It never joins games, places bets, fires shots, or presses any game controls. GitHub update URLs are included for future published versions.
-
-## Updates and compatibility
-
-The `@updateURL` and `@downloadURL` headers both point to the raw script on GitHub. Use PDA's Userscripts update controls to check for and apply newer versions; Tampermonkey can use the same metadata. Update checks and installation are managed by the app, not by a background updater inside the script.
-
-Desktop and mobile browser simulations are tested without GM APIs or Web Locks. Physical Android/iOS testing is still needed.
-
-See the [guide](GUIDE.md) for calculations and detection limits.
+Copyright (C) 2026 DarrylPhilbin. Licensed under [GNU GPL version 3](../LICENSE) (GPL-3.0-only).
 
 [Back to all scripts](../README.md)

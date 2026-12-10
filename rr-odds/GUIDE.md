@@ -1,31 +1,27 @@
-# RR Odds guide
+# Torn RR Odds: installation guide
 
-## Reading the display
+Read the shot odds Torn displays during an in-game Russian Roulette round. No Torn API key or extra compatibility script is needed.
 
-For one bullet among **n** remaining chambers, the next-shot hit probability is **1/n**. Taking **k** consecutive shots has hit probability **k/n** and safe probability **(n−k)/n**, assuming the chamber is not respun between those shots.
+## Desktop: Tampermonkey
 
-For example, with four chambers remaining:
+1. Install [Tampermonkey](https://www.tampermonkey.net/) if you don’t already have it.
+2. Open the [userscript install link](https://raw.githubusercontent.com/VexiumLabs/torn-scripts/main/rr-odds/torn-rr-odds.user.js) and select **Install** when prompted. If you see plain text, copy the full script into **Tampermonkey → Dashboard → Add a new script**, replacing the sample code, then save.
+3. Make sure the script is enabled and reload Torn.
 
-| Shots | Hit | Safe |
-| --- | --- | --- |
-| Single | 25% | 75% |
-| Double | 50% | 50% |
-| Triple | 75% | 25% |
+## Mobile: TornPDA
 
-These are risks for the selected shots, not your chance of winning the entire match. The display does not recommend a bet or a shooting strategy.
+1. Open the [script source](https://raw.githubusercontent.com/VexiumLabs/torn-scripts/main/rr-odds/torn-rr-odds.user.js) and copy the entire script.
+2. In TornPDA, open **Settings → Advanced browser settings**. Turn on **Enable custom user scripts**, then open **Manage scripts**.
+3. Tap **+**, paste the script, set **Injection time** to **End**, and save and enable it. Reload Torn in the app.
 
-## Detection
+## Use it
 
-The helper reads the visible `react-root` game area. During observation, Torn displayed “Your odds of getting the bullet: 1 in 3!” and the SHOOT/X2 controls. The helper reads that denominator directly. The observed first-go message establishes six chambers before any shot. It does not count clicks or guess from animations.
+Open [Torn’s Russian Roulette page](https://www.torn.com/page.php?sid=russianRoulette). During a round, look under the game area. On your turn, the panel shows remaining chambers and the hit and safe percentages for the options Torn makes available. For example, with four chambers remaining, the single-shot hit risk is 25%. The percentages describe the shots shown, not the chance of winning the match.
 
-Odds appear only with an available SHOOT control and a recognized prompt. Double/triple rows also require their available controls. Unknown prompts, opponent turns, and game-over states clear the previous percentages. Refreshing midway through a game works when Torn restores its odds prompt; otherwise the helper waits for the next recognized prompt.
+The script only displays information. It never joins a game, places a bet, or presses any game controls. It makes no network requests and stores no settings.
 
-The script makes no network requests and does not access private game state. It does not read the page while hidden. No settings or player information are stored.
+## Update or troubleshoot
 
-## Compatibility and verification
-
-Use the same file in desktop Tampermonkey or Torn PDA with END injection. The layout wraps on narrow screens and uses ordinary browser APIs without GM storage or Web Locks.
-
-Live observation confirmed the first-go, explicit-odds, and BANG messages. Automated checks cover calculations and simulated game transitions. Full live installation and physical PDA testing are still needed. If Torn changes the wording, the script shows a waiting message instead of estimating the missing state.
-
-Rules reference: [Torn's Russian Roulette wiki](https://wiki.torn.com/wiki/Russian_Roulette).
+- **Updating?** Use your script manager’s update controls. If no update appears, replace the existing copy with the full script and reload Torn. Keep one copy enabled.
+- **Waiting for your next shot odds?** That’s normal between turns or when Torn isn’t showing a prompt the script can read. Keep the round visible and wait for your turn.
+- **No panel during a round?** Check that the script is enabled and reload the Russian Roulette page. In TornPDA, confirm that injection is set to **End**.

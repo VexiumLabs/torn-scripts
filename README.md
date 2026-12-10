@@ -1,6 +1,6 @@
 # Torn userscripts
 
-Torn browser userscripts by **DarrylPhilbin**, prepared for the `vexiumlabs/torn-scripts` GitHub repository. Each script folder contains the installable source and a short README.
+Torn browser userscripts by **DarrylPhilbin**. Choose a script below to see what it does, where it runs, and how to install it.
 
 ## Scripts
 
@@ -16,10 +16,9 @@ Torn browser userscripts by **DarrylPhilbin**, prepared for the `vexiumlabs/torn
 
 ## Installation
 
-Open the desired script folder and its `.user.js` file. Use GitHub's **Raw** view to copy the complete source into your userscript manager, save, enable, and reload Torn. Each folder documents setup and supported environments. Update an existing installation in place to preserve settings and avoid duplicates.
+Open the script you want in the table above and follow its instructions. The script pages link to the current install file and explain any API key or app settings you need. TornPDA is supported only where the script page says so.
 
-Enter API keys through the script settings. Settings stay on your browser/device; TornPDA support and storage are described in the individual guides.
-
+When updating, replace the existing copy rather than enabling a duplicate. Enter API keys only in the installed script’s settings.
 
 ## License
 

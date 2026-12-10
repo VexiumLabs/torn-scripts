@@ -1,22 +1,14 @@
 # Torn Passive Income
 
-Estimate recurring daily income, compare stock benefit purchases, and budget training costs.
+Estimate daily recurring income, compare stock benefits, and budget training costs.
 
-**Author:** DarrylPhilbin  
-**Version:** 1.5.3<br>
-**Environment:** Tampermonkey or TornPDA  
-**API key:** Full Access
+**Author:** DarrylPhilbin · **Version:** 1.5.3  
+**Runs on:** Tampermonkey or TornPDA  
+**Torn API key:** Full Access
 
 ## Install and use
 
-Version 1.5.3 fixes Lawyer's Business Card valuation for LAG dividends and Next Stock recommendations. Both the current possessive item name and the older spelling are recognized.
-
-1. Open [torn-passive-income.user.js](torn-passive-income.user.js) and use GitHub's **Raw** view to copy the complete source into a new userscript.
-2. Save, enable, and reload Torn. To update, replace the existing installed copy to preserve settings and avoid duplicates.
-3. Click Income, open Settings, enter your own key, and Save & refresh. Daily equivalents are estimates, not daily payouts.
-
-See [the detailed guide](GUIDE.md) for configuration, storage, limitations, and historical development notes.
-
+Follow the [installation guide](GUIDE.md) for Tampermonkey or TornPDA. Open **Income → Settings**, enter your own **Full Access Torn API key**, then choose **Save & refresh**. Keep Torn open while the first refresh runs.
 
 ## License
 
