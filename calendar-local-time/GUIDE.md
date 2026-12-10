@@ -1,20 +1,27 @@
-# Calendar local-time guide
+# Torn Calendar Local Time: installation guide
 
-The calendar layout, event names, descriptions, and Torn timestamps remain unchanged. Local start and end times are appended inside the existing timestamp container when Torn creates the event popup. No separate calendar or launcher is added.
+See event start and end times in your own time zone on Torn’s Events Calendar. The original Torn times stay visible. No API key or setup in Torn is needed.
 
-## Time conversion
+## Desktop: Tampermonkey
 
-Torn timestamps are interpreted as UTC. Local dates and times use the browser's timezone and locale. Both endpoints include a year and timezone abbreviation, so events spanning midnight, year boundaries, or a daylight-saving change can be read unambiguously.
+1. Install [Tampermonkey](https://www.tampermonkey.net/) if you don’t already have it.
+2. Open the [userscript install link](https://raw.githubusercontent.com/VexiumLabs/torn-scripts/main/calendar-local-time/torn-calendar-local-time.user.js) and click **Install** when Tampermonkey prompts you. If the link opens as plain text, copy the entire script, open **Tampermonkey → Dashboard → Add a new script**, replace the sample code, and save.
+3. Make sure **Torn Calendar Local Time** is enabled in the Tampermonkey dashboard.
 
-The supported native format is `15:45:00 – 16/03/26 until 15:45:00 – 18/03/26`, with either two- or four-digit years. Invalid dates, reversed ranges, and unfamiliar formats are left alone. The script does not assume a start hour from an event's name or from its day on the calendar.
+## Mobile: TornPDA
 
-## Troubleshooting
+1. Open the [script source](https://raw.githubusercontent.com/VexiumLabs/torn-scripts/main/calendar-local-time/torn-calendar-local-time.user.js) and copy the entire script.
+2. In TornPDA, go to **Settings → Advanced browser settings**. Turn on **Enable custom user scripts**, then open **Manage scripts**.
+3. Tap **+** to add a script. Paste the code, set **Injection time** to **End**, then save and enable it.
 
-- Reload the calendar after installing and open an event's details.
-- If the timezone is wrong, check your device/browser timezone settings.
-- If an event shows no local time, its timestamp format may have changed. Report the timestamp line and popup markup without personal account details.
-- Browser extensions that replace the calendar popup can affect compatibility.
+## Use it
 
-The timestamp format was inspected on Torn's desktop calendar. Six local date-conversion tests and seven synthetic browser popup checks pass. Actual installed-script desktop and TornPDA behavior still require verification. The preview browser reported a different Winnipeg daylight-saving offset from Node for November 1, 2026; check that boundary on your target browser before relying on it. Conversion uses the timezone data supplied by the browser.
+Open or reload [Torn’s Events Calendar](https://www.torn.com/calendar.php) in the browser or app where you installed the script. Hover over an event on desktop or tap it on mobile. Look for **Your local time** directly below Torn’s original start and end times.
 
-No API keys, storage, external libraries, network calls, notifications, or gameplay actions are used.
+For events with staggered starts, open your own event popup. The script converts the times Torn displays there.
+
+## Update or troubleshoot
+
+- **Updating?** Replace the code in your existing copy, save, and reload the calendar. Keep only one copy enabled.
+- **No local time?** Make sure the script is enabled, reload the Events Calendar, and open an event. If you use Chrome or Edge, see [Tampermonkey’s instructions for allowing userscripts](https://www.tampermonkey.net/faq.php?locale=en&q=Q209). The script leaves unfamiliar time formats unchanged; it expects a range such as `15:45:00 – 16/03/26 until 15:45:00 – 18/03/26`.
+- **Wrong local time?** Check your device’s time zone. If the time is still off by an hour around a clock change, update your browser or device. The script uses the time-zone rules supplied by your browser or app.
