@@ -1,14 +1,14 @@
 # Torn Chain Watcher
 
-Get desktop alerts when your faction chain reaches one minute and 30 seconds remaining.
+Get desktop warnings when your faction chain is running low and you’re away from Torn. Chain Watcher checks Torn’s official API and no longer reads the game’s sidebar.
 
-**Author:** DarrylPhilbin · **Version:** 1.1.0  
-**Runs on:** Desktop Tampermonkey  
-**Torn API key:** None
+**Author:** DarrylPhilbin · **Version:** 2.0.0  
+**Runs on:** Desktop Tampermonkey on www.torn.com  
+**Torn API key:** Public
 
 ## Install and use
 
-Follow the [installation guide](GUIDE.md) for Tampermonkey. On Torn, open the bell beside the sidebar chain button. Use **Test alert** to allow notifications, then choose **Enable alerts**.
+Follow the [installation guide](GUIDE.md) to install or update Chain Watcher, add a Public Torn API key, and enable alerts from the Tampermonkey menu. Keep a Torn tab open while you want it to watch.
 
 ## License
 

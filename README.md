@@ -10,7 +10,7 @@ Torn browser userscripts by **DarrylPhilbin**. Choose a script below to see what
 | [Passive Income](passive-income/README.md) | Estimate recurring daily income, compare stock benefit purchases, and budget training costs. | Full Access |
 | [Travel Counter](travel-counter/README.md) | Display the API key owner's lifetime visits to all eleven Torn travel destinations. | Limited access |
 | [Calendar Local Time](calendar-local-time/README.md) | Add local start and end times beneath Torn's calendar event times. | None |
-| [Chain Watcher](chain-watcher/README.md) | Desktop notifications at one minute and 30 seconds remaining on your faction chain. | None |
+| [Chain Watcher](chain-watcher/README.md) | Off-tab desktop warnings for your faction’s chain, using Torn’s official API. | Public |
 | [Halloween Helper](halloween-helper/README.md) | Yearly treat receipts, pinned basket upgrades, and a movable Halloween target list. | Full Access |
 | [RR Odds](rr-odds/README.md) | Display single, double, and triple shot risks from the visible Russian Roulette game. | None |
 
